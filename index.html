@@ -121,6 +121,25 @@
     transition: transform .25s ease;
   }
   .card:hover { transform: rotateX(0) translateY(-4px); }
+  a.card { text-decoration: none; cursor: pointer; }
+  a.card:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
+  .plugin-list { display: none; margin-top: 14px; padding: 14px; border-radius: 22px; color: var(--cream);
+    background: radial-gradient(100% 70% at 10% 0%, #6c96ff 0%, transparent 60%), var(--blue-deep);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 20px 26px -14px rgba(1,18,56,.75); }
+  .plugin-list:target, .plugin-list.open { display: block; }
+  .plugin-list-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .plugin-list-head h3 { margin: 0; font-size: 20px; font-weight: 500; }
+  .plugin-list-head h3 em { font-family: var(--font-serif); }
+  .plugin-close { color: var(--cream); text-decoration: none; font-size: 22px; line-height: 1; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; background: rgba(248,243,237,.14); }
+  .plugin { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; color: var(--cream); text-decoration: none;
+    background: rgba(248,243,237,.1); box-shadow: inset 0 0 0 1px rgba(248,243,237,.22); transition: background .2s ease; }
+  .plugin:hover { background: rgba(248,243,237,.18); }
+  .plugin:focus-visible, .plugin-close:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .plugin-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-family: var(--font-serif); font-style: italic; font-size: 22px; background: rgba(1,18,56,.45); }
+  .plugin-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .plugin-text b { font-size: 15px; font-weight: 600; }
+  .plugin-text span { font-size: 12px; opacity: .8; line-height: 1.3; }
+  .plugin .soon { align-self: center; }
   .card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(165deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.06) 32%, rgba(255,255,255,0) 55%); }
   .card .glyph { text-shadow: 0 2px 0 rgba(1,18,56,.45), 0 10px 18px rgba(1,18,56,.6); }
   .card .glyph svg { filter: drop-shadow(0 2px 0 rgba(1,18,56,.45)) drop-shadow(0 8px 12px rgba(1,18,56,.6)); }
@@ -237,13 +256,24 @@
         </div>
         <div class="bottom"><span class="label">Premiere Pro plugins</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></div>
       </div>
-      <div class="card c3">
+      <a class="card c3" href="#ae-plugins" aria-controls="ae-plugins">
         <div class="top">
           <span class="glyph" aria-hidden="true">Ae</span>
-          <span class="soon">Soon</span>
+          <span class="soon">Free</span>
         </div>
         <div class="bottom"><span class="label">After Effects plugins</span><span class="chip" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12 12 4M6 4h6v6"/></svg></span></div>
+      </a>
+    </div>
+    <div class="plugin-list" id="ae-plugins" role="region" aria-label="After Effects plugins">
+      <div class="plugin-list-head">
+        <h3>After Effects <em>plugins</em></h3>
+        <a class="plugin-close" href="#plugins" aria-label="Close the list">&times;</a>
       </div>
+      <a class="plugin" href="https://www.toolsformotion.com/liquid-glass" target="_blank" rel="noopener">
+        <span class="plugin-icon" aria-hidden="true">Ae</span>
+        <span class="plugin-text"><b>Liquid Glass</b><span>Apple-style liquid glass for any layer. By ToolsForMotion.</span></span>
+        <span class="soon">Free</span>
+      </a>
     </div>
   </section>
 
@@ -298,4 +328,26 @@
   </footer>
 </main>
 
+<script>
+  // Open/close the After Effects plugins list (works even where #hash navigation is blocked, e.g. in-app browsers)
+  (function () {
+    var list = document.getElementById('ae-plugins');
+    var card = document.querySelector('a.card[href="#ae-plugins"]');
+    var close = list && list.querySelector('.plugin-close');
+    if (!list || !card) return;
+    card.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = !list.classList.contains('open');
+      list.classList.toggle('open', open);
+      card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    if (close) close.addEventListener('click', function (e) {
+      e.preventDefault();
+      list.classList.remove('open');
+      card.setAttribute('aria-expanded', 'false');
+      card.focus();
+    });
+  })();
+</script>
 </body></html>
