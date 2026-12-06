@@ -134,6 +134,7 @@
   .plugin { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; color: var(--cream); text-decoration: none;
     background: rgba(248,243,237,.1); box-shadow: inset 0 0 0 1px rgba(248,243,237,.22); transition: background .2s ease; }
   .plugin:hover { background: rgba(248,243,237,.18); }
+  .plugin + .plugin { margin-top: 8px; }
   .plugin:focus-visible, .plugin-close:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .plugin-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-family: var(--font-serif); font-style: italic; font-size: 22px; background: rgba(1,18,56,.45); }
   .plugin-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -272,6 +273,11 @@
       <a class="plugin" href="https://www.toolsformotion.com/liquid-glass" target="_blank" rel="noopener">
         <span class="plugin-icon" aria-hidden="true">Ae</span>
         <span class="plugin-text"><b>Liquid Glass</b><span>Apple-style liquid glass for any layer. By ToolsForMotion.</span></span>
+        <span class="soon">Free</span>
+      </a>
+      <a class="plugin" href="https://kuldeepmp4.gumroad.com/l/Presetify" target="_blank" rel="noopener">
+        <span class="plugin-icon" aria-hidden="true">Ae</span>
+        <span class="plugin-text"><b>Presetify</b><span>One-click text animation presets. By KuldeepMP4.</span></span>
         <span class="soon">Free</span>
       </a>
     </div>
